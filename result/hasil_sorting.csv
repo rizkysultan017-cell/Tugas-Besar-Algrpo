@@ -1,0 +1,25 @@
+Algoritma,Ukuran,Kondisi,RataRataWaktuNs,Perbandingan
+Selection Sort,100,Random,9300.00,4950
+Quick Sort,100,Random,4060.00,677
+Selection Sort,100,Ascending,6200.00,4950
+Quick Sort,100,Ascending,12180.00,4950
+Selection Sort,100,Descending,6420.00,4950
+Quick Sort,100,Descending,9740.00,4950
+Selection Sort,1000,Random,516380.00,499500
+Quick Sort,1000,Random,50460.00,11139
+Selection Sort,1000,Ascending,367900.00,499500
+Quick Sort,1000,Ascending,557960.00,499500
+Selection Sort,1000,Descending,757220.00,499500
+Quick Sort,1000,Descending,692560.00,499500
+Selection Sort,5000,Random,8680000.00,12497500
+Quick Sort,5000,Random,350160.00,68199
+Selection Sort,5000,Ascending,6448060.00,12497500
+Quick Sort,5000,Ascending,13245140.00,12489822
+Selection Sort,5000,Descending,8966840.00,12497500
+Quick Sort,5000,Descending,11238780.00,12493295
+Selection Sort,10000,Random,25933840.00,49995000
+Quick Sort,10000,Random,782760.00,154786
+Selection Sort,10000,Ascending,26426680.00,49995000
+Quick Sort,10000,Ascending,57404020.00,49909677
+Selection Sort,10000,Descending,36223700.00,49995000
+Quick Sort,10000,Descending,44615880.00,49944539
