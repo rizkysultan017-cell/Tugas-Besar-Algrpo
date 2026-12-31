@@ -16,7 +16,6 @@ Repository ini berisi kode sumber Java (7 kelas modular), dataset hasil eksperim
 | **Algoritma Sorting** | Selection Sort, Quick Sort (*ascending*) |
 | **Algoritma Searching** | Linear Search, Fibonacci Search |
 | **Video Demo (maks. 5 menit)** | `[ISI: Link Video Demo]` |
-| **Laporan PDF** | [`docs/Laporan_TugasBesar_Kelompok11.pdf`](docs/Laporan_TugasBesar_Kelompok11.pdf) |
 
 ---
 
@@ -225,19 +224,6 @@ Pilihan menu pada `Main.java`:
 | Fibonacci Search | 10.000 | Tidak ditemukan | 9.999.999 | -1 | 320,00 | 6 |
 
 </details>
-
----
-
-## Grafik Perbandingan
-
-1. **Waktu eksekusi sorting (data Random)**
-   ![Waktu Eksekusi Sorting Random](result/Grafik/01_waktu_sorting_random.png)
-2. **Jumlah perbandingan sorting (data Random)**
-   ![Jumlah Perbandingan Sorting Random](result/Grafik/02_perbandingan_sorting_random.png)
-3. **Waktu eksekusi searching (target tidak ditemukan)**
-   ![Waktu Eksekusi Searching Tidak Ditemukan](result/Grafik/03_waktu_searching_tidak_ditemukan.png)
-4. **Jumlah perbandingan searching (target tidak ditemukan)**
-   ![Jumlah Perbandingan Searching Tidak Ditemukan](result/Grafik/04_perbandingan_searching_tidak_ditemukan.png)
 
 ---
 
