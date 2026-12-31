@@ -15,7 +15,7 @@ Repository ini berisi kode sumber Java (7 kelas modular), dataset hasil eksperim
 | **Studi Kasus** | Kasus 5: Reservasi Hotel (atribut **Total Harga**, Rp200.000 – Rp5.000.000) |
 | **Algoritma Sorting** | Selection Sort, Quick Sort (*ascending*) |
 | **Algoritma Searching** | Linear Search, Fibonacci Search |
-| **Video Demo (maks. 5 menit)** | `[ISI: Link Video Demo]` |
+| **Video Demo** | `[ISI: Link Video Demo]` |
 
 ---
 
