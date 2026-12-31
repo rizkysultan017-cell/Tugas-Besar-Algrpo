@@ -1,4 +1,4 @@
-# Tugas Besar Algoritma dan Pemrograman (ALPRO B) — Kelompok 11
+# Tugas Besar Algoritma dan Pemrograman (ALPRO B)  Kelompok 11
 
 **Implementasi dan Analisis Perbandingan Algoritma Sorting dan Searching pada Studi Kasus Reservasi Hotel**
 
@@ -11,10 +11,10 @@ Repository ini berisi kode sumber Java (7 kelas modular), dataset hasil eksperim
 | Keterangan | Isi |
 | :--- | :--- |
 | **Kelompok / Kelas** | Kelompok 11 / ALPRO B |
-| **Anggota** | 1. Bintang Zura Mahendra Sultan Rizky Afka 202510370110247 Muhammad Ammar Davibya  202510370110320   |
+| **Anggota** | 1. Bintang Zura Mahendra — `[ISI: NIM]`<br>2. Sultan Rizky Afka — `202510370110247`<br>3. Muhammad Ammar Davibya — `202510370110320` |
 | **Studi Kasus** | Kasus 5: Reservasi Hotel (atribut **Total Harga**, Rp200.000 – Rp5.000.000) |
 | **Algoritma Sorting** | Selection Sort, Quick Sort (*ascending*) |
-| **Algoritma Searching** | Line Rizkyar Search, Fibonacci Search |
+| **Algoritma Searching** | Linear Search, Fibonacci Search |
 | **Video Demo (maks. 5 menit)** | `[ISI: Link Video Demo]` |
 | **Laporan PDF** | [`docs/Laporan_TugasBesar_Kelompok11.pdf`](docs/Laporan_TugasBesar_Kelompok11.pdf) |
 
@@ -26,15 +26,14 @@ Repository ini berisi kode sumber Java (7 kelas modular), dataset hasil eksperim
 .
 ├── docs/
 │   └── Laporan_TugasBesar_Kelompok11.pdf
-├── results/
-│   ├── hasil_sorting.csv
+├── result/
+│   ├── Grafik/
+│   │   ├── 01_waktu_sorting_random.png
+│   │   ├── 02_perbandingan_sorting_random.png
+│   │   ├── 03_waktu_searching_tidak_ditemukan.png
+│   │   └── 04_perbandingan_searching_tidak_ditemukan.png
 │   ├── hasil_searching.csv
-│   └── grafik/
-│       ├── 01_waktu_sorting_random.png
-│       ├── 02_perbandingan_sorting_random.png
-│       ├── 03_waktu_searching_tidak_ditemukan.png
-│       ├── 04_perbandingan_searching_tidak_ditemukan.png
-│       └── 05_waktu_sorting_asc_desc.png
+│   └── hasil_sorting.csv
 ├── src/
 │   ├── DataGenerator.java
 │   ├── FibonacciSearch.java
@@ -77,26 +76,26 @@ java -cp src Main
 ```
 
 Pilihan menu pada `Main.java`:
-* **`1` — Mode Demo Interaktif:** menampilkan ringkasan dataset utama, menerima jumlah data demo (`1`–`10.000`), mencetak data sebelum/sesudah *sorting* beserta validasi, menampilkan contoh target *Awal*, *Tengah*, *Akhir*, dan *Tidak ditemukan* (`9.999.999`), lalu membandingkan Linear Search dan Fibonacci Search pada target pilihan.
-* **`2` — Jalankan Eksperimen Lengkap + Simpan CSV:** menjalankan pemanasan JVM (3 putaran pada 200 data), menguji seluruh 24 skenario *sorting* dan 32 skenario *searching* (masing-masing dirata-ratakan dari 5 pengulangan), lalu menyimpan `hasil_sorting.csv` dan `hasil_searching.csv` (format desimal titik / `Locale.US`).
-* **`0` — Keluar.**
+- **`1` — Mode Demo Interaktif:** menampilkan ringkasan dataset utama, menerima jumlah data demo (`1`–`10.000`), mencetak data sebelum/sesudah *sorting* beserta validasi, menampilkan contoh target *Awal*, *Tengah*, *Akhir*, dan *Tidak ditemukan* (`9.999.999`), lalu membandingkan Linear Search dan Fibonacci Search pada target pilihan.
+- **`2` — Jalankan Eksperimen Lengkap + Simpan CSV:** menjalankan pemanasan JVM (3 putaran pada 200 data), menguji seluruh 24 skenario *sorting* dan 32 skenario *searching* (masing-masing dirata-ratakan dari 5 pengulangan), lalu menyimpan `hasil_sorting.csv` dan `hasil_searching.csv` (format desimal titik / `Locale.US`).
+- **`0` — Keluar.**
 
-> **Catatan path CSV:** saat menu `2` dijalankan dari root repository, file `hasil_sorting.csv` dan `hasil_searching.csv` ditulis ke direktori kerja aktif (root repo). Arsip data yang digunakan laporan tersimpan di folder `results/`.
+> **Catatan path CSV:** saat menu `2` dijalankan dari root repository, file `hasil_sorting.csv` dan `hasil_searching.csv` ditulis ke direktori kerja aktif (root repo). Arsip data yang digunakan laporan tersimpan di folder `result/`.
 
 ---
 
 ## Studi Kasus & Metode Pengujian
 
-* **Pembangkitan data:** `DataGenerator.java` membangkitkan `10.000` nilai `int` dalam array satu dimensi menggunakan `new Random(42L)` (reproducible; duplikasi diperbolehkan):
+- **Pembangkitan data:** `DataGenerator.java` membangkitkan `10.000` nilai `int` dalam array satu dimensi menggunakan `new Random(42L)` (reproducible; duplikasi diperbolehkan):
   ```java
   data[i] = NILAI_MIN + rand.nextInt(NILAI_MAX - NILAI_MIN + 1); // 200_000 s.d. 5_000_000
   ```
-* **Statistik dataset utama:** nilai minimum **Rp200.046**, nilai maksimum **Rp4.999.531**.
-* **Ukuran uji:** `100`, `1.000`, `5.000`, dan `10.000` elemen (awalan array utama `data[0]` s.d. `data[n - 1]`).
-* **Skenario eksperimen:**
-  * **Sorting (24 skenario):** 2 algoritma × 4 ukuran × 3 kondisi (`Random`, `Ascending`, `Descending`). Array dikembalikan ke kondisi awal (`base.clone()`) sebelum setiap pengulangan.
-  * **Searching (32 skenario):** 2 algoritma × 4 ukuran × 4 posisi target (`Awal` di indeks `0`, `Tengah` di indeks `(n - 1) / 2`, `Akhir` di indeks `n - 1`, dan `Tidak ditemukan` dengan nilai `9.999.999`). Keduanya diuji pada array terurut *ascending* dengan target identik.
-* **Pengukuran kinerja:** waktu diukur menggunakan `System.nanoTime()` tanpa menyertakan proses pencetakan/I/O, diawali pemanasan JVM (3 putaran pada 200 data), dan dirata-ratakan dari **5 pengulangan**.
+- **Statistik dataset utama:** nilai minimum **Rp200.046**, nilai maksimum **Rp4.999.531**.
+- **Ukuran uji:** `100`, `1.000`, `5.000`, dan `10.000` elemen (awalan array utama `data[0]` s.d. `data[n - 1]`).
+- **Skenario eksperimen:**
+  - **Sorting (24 skenario):** 2 algoritma × 4 ukuran × 3 kondisi (`Random`, `Ascending`, `Descending`). Array dikembalikan ke kondisi awal (`base.clone()`) sebelum setiap pengulangan.
+  - **Searching (32 skenario):** 2 algoritma × 4 ukuran × 4 posisi target (`Awal` di indeks `0`, `Tengah` di indeks `(n - 1) / 2`, `Akhir` di indeks `n - 1`, dan `Tidak ditemukan` dengan nilai `9.999.999`). Keduanya diuji pada array terurut *ascending* dengan target identik.
+- **Pengukuran kinerja:** waktu diukur menggunakan `System.nanoTime()` tanpa menyertakan proses pencetakan/I/O, diawali pemanasan JVM (3 putaran pada 200 data), dan dirata-ratakan dari **5 pengulangan**.
 
 ---
 
@@ -126,9 +125,9 @@ Pilihan menu pada `Main.java`:
 | Selection Sort | Descending | 36.223.700,00 | 49.995.000 |
 | Quick Sort | Descending | 44.615.880,00 | 49.944.539 |
 
-* **Data Random:** pada `n = 100`, Quick Sort `2,3×` lebih cepat (`4.060 ns` vs `9.300 ns`). Pada `n = 10.000`, selisihnya melebar menjadi **`33,1×` lebih cepat** (`0,78 ms` vs `25,93 ms`) dengan **`323×` lebih sedikit perbandingan**.
-* **Data Terurut (Worst Case Quick Sort):** pada `n = 10.000`, pivot elemen terakhir (`arr[high]`) membuat Quick Sort `73,3×` lebih lambat pada *Ascending* (`57,40 ms`) dan `57,0×` lebih lambat pada *Descending* (`44,62 ms`) dibandingkan data *Random* — sekaligus `2,17×` dan `1,23×` lebih lambat dari Selection Sort. Pada *Ascending*, syarat `arr[j] < pivot` hampir selalu benar sehingga `i++` dan pemanggilan `swap(arr, i, j)` dijalankan hampir di setiap iterasi (meski `if (i != j)` di dalam `swap` mencegah penukaran ketika `i == j`).
-* **Selection Sort & efek duplikasi:** jumlah perbandingan Selection Sort selalu tepat `n(n - 1) / 2` pada semua kondisi (`4.950`, `499.500`, `12.497.500`, `49.995.000`). Pada Quick Sort *Ascending* dan *Descending* di `n = 10.000`, nilai yang duplikat sedikit menggeser titik partisi sehingga jumlah perbandingannya sedikit di bawah `49.995.000` (selisih `85.323` pada *Ascending* dan `50.461` pada *Descending*).
+- **Data Random:** pada `n = 100`, Quick Sort `2,3×` lebih cepat (`4.060 ns` vs `9.300 ns`). Pada `n = 10.000`, selisihnya melebar menjadi **`33,1×` lebih cepat** (`0,78 ms` vs `25,93 ms`) dengan **`323×` lebih sedikit perbandingan**.
+- **Data Terurut (Worst Case Quick Sort):** pada `n = 10.000`, pivot elemen terakhir (`arr[high]`) membuat Quick Sort `73,3×` lebih lambat pada *Ascending* (`57,40 ms`) dan `57,0×` lebih lambat pada *Descending* (`44,62 ms`) dibandingkan data *Random* — sekaligus `2,17×` dan `1,23×` lebih lambat dari Selection Sort. Pada *Ascending*, syarat `arr[j] < pivot` hampir selalu benar sehingga `i++` dan pemanggilan `swap(arr, i, j)` dijalankan hampir di setiap iterasi (meski `if (i != j)` di dalam `swap` mencegah penukaran ketika `i == j`).
+- **Selection Sort & efek duplikasi:** jumlah perbandingan Selection Sort selalu tepat `n(n - 1) / 2` pada semua kondisi (`4.950`, `499.500`, `12.497.500`, `49.995.000`). Pada Quick Sort *Ascending* dan *Descending* di `n = 10.000`, nilai yang duplikat sedikit menggeser titik partisi sehingga jumlah perbandingannya sedikit di bawah `49.995.000` (selisih `85.323` pada *Ascending* dan `50.461` pada *Descending*).
 
 ### Searching (`n = 10.000`)
 
@@ -143,9 +142,9 @@ Pilihan menu pada `Main.java`:
 | Linear Search | Tidak ditemukan | 9.999.999 | -1 | 69.980,00 | 10.000 |
 | Fibonacci Search | Tidak ditemukan | 9.999.999 | -1 | 320,00 | 6 |
 
-* **Data besar:** pada `n = 10.000`, Fibonacci Search **`101,1×`** lebih cepat (Tengah), **`205,8×`** lebih cepat (Akhir), dan **`218,7×`** lebih cepat (Tidak ditemukan).
-* **Target awal & data kecil:** Linear Search mencapai *best case* (`1` perbandingan, `280 ns` vs `480 ns` di `n = 10.000`) dan lebih cepat pada `n = 100` (`580–840 ns` vs `1.740–2.920 ns`).
-* **Jumlah perbandingan 3 dan 6:** pada skenario *Akhir* dan *Tidak ditemukan*, pola lompatan Fibonacci ditambah *early exit* (`if (i == n - 1)`) langsung menyentuh indeks akhir hanya dalam `3` perbandingan (`n = 100, 1.000, 5.000`) dan `6` perbandingan (`n = 10.000`).
+- **Data besar:** pada `n = 10.000`, Fibonacci Search **`101,1×`** lebih cepat (Tengah), **`205,8×`** lebih cepat (Akhir), dan **`218,7×`** lebih cepat (Tidak ditemukan).
+- **Target awal & data kecil:** Linear Search mencapai *best case* (`1` perbandingan, `280 ns` vs `480 ns` di `n = 10.000`) dan lebih cepat pada `n = 100` (`580–840 ns` vs `1.740–2.920 ns`).
+- **Jumlah perbandingan 3 dan 6:** pada skenario *Akhir* dan *Tidak ditemukan*, pola lompatan Fibonacci ditambah *early exit* (`if (i == n - 1)`) langsung menyentuh indeks akhir hanya dalam `3` perbandingan (`n = 100, 1.000, 5.000`) dan `6` perbandingan (`n = 10.000`).
 
 ### Kesesuaian Hasil dengan Teori Big-O (`n = 1.000 → 10.000`)
 
@@ -159,7 +158,7 @@ Pilihan menu pada `Main.java`:
 <details>
 <summary><b>Lihat Tabel Lengkap Seluruh Skenario (24 Sorting & 32 Searching)</b></summary>
 
-#### Seluruh Hasil Sorting ([`results/hasil_sorting.csv`](results/hasil_sorting.csv))
+#### Seluruh Hasil Sorting ([`result/hasil_sorting.csv`](result/hasil_sorting.csv))
 
 | Algoritma | Ukuran (`n`) | Kondisi | Rata-rata Waktu (ns) | Perbandingan |
 | :--- | :---: | :---: | ---: | ---: |
@@ -188,7 +187,7 @@ Pilihan menu pada `Main.java`:
 | Selection Sort | 10.000 | Descending | 36.223.700,00 | 49.995.000 |
 | Quick Sort | 10.000 | Descending | 44.615.880,00 | 49.944.539 |
 
-#### Seluruh Hasil Searching ([`results/hasil_searching.csv`](results/hasil_searching.csv))
+#### Seluruh Hasil Searching ([`result/hasil_searching.csv`](result/hasil_searching.csv))
 
 | Algoritma | Ukuran (`n`) | Posisi Target | Target (Rp) | Indeks | Rata-rata Waktu (ns) | Perbandingan |
 | :--- | :---: | :---: | ---: | :---: | ---: | ---: |
@@ -232,21 +231,19 @@ Pilihan menu pada `Main.java`:
 ## Grafik Perbandingan
 
 1. **Waktu eksekusi sorting (data Random)**
-   ![Waktu Eksekusi Sorting Random](results/grafik/01_waktu_sorting_random.png)
+   ![Waktu Eksekusi Sorting Random](result/Grafik/01_waktu_sorting_random.png)
 2. **Jumlah perbandingan sorting (data Random)**
-   ![Jumlah Perbandingan Sorting Random](results/grafik/02_perbandingan_sorting_random.png)
+   ![Jumlah Perbandingan Sorting Random](result/Grafik/02_perbandingan_sorting_random.png)
 3. **Waktu eksekusi searching (target tidak ditemukan)**
-   ![Waktu Eksekusi Searching Tidak Ditemukan](results/grafik/03_waktu_searching_tidak_ditemukan.png)
+   ![Waktu Eksekusi Searching Tidak Ditemukan](result/Grafik/03_waktu_searching_tidak_ditemukan.png)
 4. **Jumlah perbandingan searching (target tidak ditemukan)**
-   ![Jumlah Perbandingan Searching Tidak Ditemukan](results/grafik/04_perbandingan_searching_tidak_ditemukan.png)
-5. **Waktu eksekusi sorting (data Ascending dan Descending)**
-   ![Waktu Eksekusi Sorting Ascending Descending](results/grafik/05_waktu_sorting_asc_desc.png)
+   ![Jumlah Perbandingan Searching Tidak Ditemukan](result/Grafik/04_perbandingan_searching_tidak_ditemukan.png)
 
 ---
 
 ## Kesimpulan & Keterbatasan
 
-* Pada data acak berukuran besar, **Quick Sort** jauh lebih unggul dibanding Selection Sort (`33,1×` lebih cepat pada `n = 10.000`). Namun, pivot elemen terakhir membuat Quick Sort jatuh ke `O(n²)` sehingga lebih lambat daripada Selection Sort pada data yang sudah terurut (*ascending* maupun *descending*).
-* Pada data terurut berukuran besar, **Fibonacci Search** jauh lebih efisien dibanding Linear Search. **Linear Search** tetap berguna untuk data belum terurut, data berukuran kecil, atau target di awal array.
-* Dari sisi ruang tambahan, **Selection Sort**, **Linear Search**, dan **Fibonacci Search** memerlukan `O(1)`, sedangkan **Quick Sort** memerlukan `O(log n)` untuk tumpukan rekursi (*tail-call elimination*).
-* **Keterbatasan pengujian:** nilai target tidak ditemukan (`9.999.999`) berada di atas seluruh rentang data sehingga tidak mewakili kasus target hilang di tengah rentang; pengukuran waktu ratusan nanodetik juga rentan terhadap fluktuasi sistem dan optimasi JIT JVM.
+- Pada data acak berukuran besar, **Quick Sort** jauh lebih unggul dibanding Selection Sort (`33,1×` lebih cepat pada `n = 10.000`). Namun, pivot elemen terakhir membuat Quick Sort jatuh ke `O(n²)` sehingga lebih lambat daripada Selection Sort pada data yang sudah terurut (*ascending* maupun *descending*).
+- Pada data terurut berukuran besar, **Fibonacci Search** jauh lebih efisien dibanding Linear Search. **Linear Search** tetap berguna untuk data belum terurut, data berukuran kecil, atau target di awal array.
+- Dari sisi ruang tambahan, **Selection Sort**, **Linear Search**, dan **Fibonacci Search** memerlukan `O(1)`, sedangkan **Quick Sort** memerlukan `O(log n)` untuk tumpukan rekursi (*tail-call elimination*).
+- **Keterbatasan pengujian:** nilai target tidak ditemukan (`9.999.999`) berada di atas seluruh rentang data sehingga tidak mewakili kasus target hilang di tengah rentang; pengukuran waktu ratusan nanodetik juga rentan terhadap fluktuasi sistem dan optimasi JIT JVM.
