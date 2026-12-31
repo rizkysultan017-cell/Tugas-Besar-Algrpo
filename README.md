@@ -233,3 +233,6 @@ Pilihan menu pada `Main.java`:
 - Pada data terurut berukuran besar, **Fibonacci Search** jauh lebih efisien dibanding Linear Search. **Linear Search** tetap berguna untuk data belum terurut, data berukuran kecil, atau target di awal array.
 - Dari sisi ruang tambahan, **Selection Sort**, **Linear Search**, dan **Fibonacci Search** memerlukan `O(1)`, sedangkan **Quick Sort** memerlukan `O(log n)` untuk tumpukan rekursi (*tail-call elimination*).
 - **Keterbatasan pengujian:** nilai target tidak ditemukan (`9.999.999`) berada di atas seluruh rentang data sehingga tidak mewakili kasus target hilang di tengah rentang; pengukuran waktu ratusan nanodetik juga rentan terhadap fluktuasi sistem dan optimasi JIT JVM.
+
+## Video Pemaparan Materi 
+https://drive.google.com/file/d/1uWf1wPJdlq8U06jY2VjRGQ5FbYsqgjij/view?usp=sharing
