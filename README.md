@@ -11,7 +11,7 @@ Repository ini berisi kode sumber Java (7 kelas modular), dataset hasil eksperim
 | Keterangan | Isi |
 | :--- | :--- |
 | **Kelompok / Kelas** | Kelompok 11 / ALPRO B |
-| **Anggota** | 1. Bintang Zura Mahendra — `[ISI: NIM]`<br>2. Sultan Rizky Afka — `202510370110247`<br>3. Muhammad Ammar Davibya — `202510370110320` |
+| **Anggota** | 1. Bintang Zura Mahendra — `202510370110296`<br>2. Sultan Rizky Afka — `202510370110247`<br>3. Muhammad Ammar Davibya — `202510370110320` |
 | **Studi Kasus** | Kasus 5: Reservasi Hotel (atribut **Total Harga**, Rp200.000 – Rp5.000.000) |
 | **Algoritma Sorting** | Selection Sort, Quick Sort (*ascending*) |
 | **Algoritma Searching** | Linear Search, Fibonacci Search |
